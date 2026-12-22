@@ -8,6 +8,7 @@ use App\Models\Market;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RuntimeException;
+use App\Services\Betting\BetSimulationService;
 
 class WrangleMarketSyncService
 {
@@ -187,6 +188,9 @@ class WrangleMarketSyncService
             $market,
             $data
         );
+
+        app(BetSimulationService::class)
+            ->generateForMarket($market);
 
         $this->syncSources(
             $market,

@@ -13,12 +13,14 @@ class MarketOutcome extends Model
         'wrangle_answer_id',
         'sort_order',
         'is_winner',
+        'simulated_amount',
     ];
 
     protected function casts(): array
     {
         return [
             'is_winner' => 'boolean',
+            'simulated_amount' => 'decimal:2',
         ];
     }
 
@@ -41,5 +43,11 @@ class MarketOutcome extends Model
             VirtualBet::class,
             'market_outcome_id'
         );
+    }
+
+    public function getDisplayPoolAttribute(): float
+    {
+        return (float) ($this->bet_pool ?? 0)
+            + (float) ($this->simulated_amount ?? 0);
     }
 }

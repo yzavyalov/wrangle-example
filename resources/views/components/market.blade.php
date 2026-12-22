@@ -349,43 +349,30 @@ new class extends Component
     }
 
 
-    public function marketPool(
-        Market $market
-    ): float {
+    public function marketPool(Market $market): float
+    {
         return (float) $market->outcomes->sum(
-            fn ($outcome) =>
-            (float) (
-                $outcome->bet_pool ?? 0
-            )
+            fn ($outcome) => $outcome->display_pool
         );
     }
 
-
-    public function outcomePool(
-        $outcome
-    ): float {
-        return (float) (
-            $outcome->bet_pool ?? 0
-        );
+    public function outcomePool($outcome): float
+    {
+        return (float) $outcome->display_pool;
     }
-
 
     public function outcomePercent(
         Market $market,
                $outcome
     ): float {
-        $total =
-            $this->marketPool($market);
+        $total = $this->marketPool($market);
 
         if ($total <= 0) {
             return 0;
         }
 
         return round(
-            (
-                $this->outcomePool($outcome)
-                / $total
-            ) * 100,
+            ($this->outcomePool($outcome) / $total) * 100,
             1
         );
     }
